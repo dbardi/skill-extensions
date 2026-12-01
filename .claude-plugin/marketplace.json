@@ -1,0 +1,12 @@
+{
+  "name": "dbardi",
+  "owner": { "name": "dbardi" },
+  "description": "Claude Code plugins by dbardi.",
+  "plugins": [
+    {
+      "name": "skill-extensions",
+      "source": "./",
+      "description": "Adds your own instructions to a skill each time it loads, without editing the skill."
+    }
+  ]
+}

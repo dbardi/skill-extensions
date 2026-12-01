@@ -1,0 +1,7 @@
+{
+  "name": "skill-extensions",
+  "version": "0.1.0",
+  "description": "Adds your own instructions to a skill each time it loads, without editing the skill.",
+  "author": { "name": "dbardi" },
+  "license": "MIT"
+}
