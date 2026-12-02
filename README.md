@@ -1,8 +1,34 @@
-# Skill extensions
+# <img src=".claude-plugin/icon.png" alt="" width="48" align="absmiddle"> Skill extensions
 
 A Claude Code plugin that adds your own instructions to a skill each time it loads, without editing the skill.
 
 Skills from plugins are replaced when the plugin updates, and built-in skills have no file to edit. An **extension** is a Markdown file in your own extensions folder. When the skill loads, whether you typed it as a slash command or Claude started it through the Skill tool, the plugin's hook sends the extension along with it. Claude follows the extension together with the skill, and where a line in the extension differs from the skill, it follows the extension.
+
+## How it works
+
+Each time a skill loads, the hook looks for extension files in your extensions folder, described under [Where extensions go](#where-extensions-go), and sends what it finds along with the skill. The paths in the chart are inside that folder.
+
+```mermaid
+flowchart TD
+    A["You type /skill"] -->|UserPromptExpansion| C["Hook reads the skill name"]
+    B["Claude calls the Skill tool"] -->|PreToolUse| C
+    C --> D{"Which kind of skill?"}
+    D -->|"#lt;plugin#gt;:#lt;skill#gt;"| E["plugins/#lt;plugin#gt;/PLUGIN.md<br>plugins/#lt;plugin#gt;/#lt;skill#gt;/EXTENSION.md"]
+    D -->|"#lt;path/with/slashes#gt;:#lt;skill#gt;"| F["scoped/#lt;path#gt;/#lt;skill#gt;/EXTENSION.md"]
+    D -->|"bare name, local skill"| G["skills/#lt;skill#gt;/EXTENSION.md"]
+    D -->|"bare name, anything else"| H["builtin/#lt;skill#gt;/EXTENSION.md"]
+    E --> I{"Any extension files?"}
+    F --> I
+    G --> I
+    H --> I
+    I -->|No| J["Skill loads unchanged"]
+    I -->|Yes| K["Lead line, then a drift warning for a plugin skill<br>when targets: names a version that isn't installed"]
+    K --> L{"Text over 9,000 characters?"}
+    L -->|No| M["Extension text sent inline"]
+    L -->|Yes| N["File paths sent for Claude to read"]
+    M --> O["Claude follows the skill and the extension"]
+    N --> O
+```
 
 ## Requirements
 
