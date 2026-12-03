@@ -4,6 +4,16 @@ A Claude Code plugin that adds your own instructions to a skill each time it loa
 
 Skills from plugins are replaced when the plugin updates, and built-in skills have no file to edit. An **extension** is a Markdown file in your own extensions folder. When the skill loads, whether you typed it as a slash command or Claude started it through the Skill tool, the plugin's hook sends the extension along with it. Claude follows the extension together with the skill, and where a line in the extension differs from the skill, it follows the extension.
 
+## Who it's for
+
+Anyone who uses skills from a plugin or Claude Code's own skills and wants them to follow their team's tracker, branch names, review rules or templates.
+
+| | Without extensions | With extensions |
+| --- | --- | --- |
+| Changing a plugin skill | Edit its files in the plugin cache, lost on the next update | Write an extension in your extensions folder, kept across updates |
+| Changing a built-in skill | Not possible, it has no file | Write an extension for it, unless it runs [forked](#forked-skills) |
+| After the plugin updates | Reapply every edit by hand | A drift warning flags an extension whose `targets:` names a version that isn't installed |
+
 ## How it works
 
 Each time a skill loads, the hook looks for extension files in your extensions folder, described under [Where extensions go](#where-extensions-go), and sends what it finds along with the skill. The paths in the chart are inside that folder.
@@ -56,13 +66,17 @@ The folder depends on where the skill comes from:
 | Plugin skill | `<plugin>:<skill>` | `plugins/<plugin>/<skill>/EXTENSION.md`, and `plugins/<plugin>/PLUGIN.md` for every skill in the plugin |
 | Local skill | `<skill>` | `skills/<skill>/EXTENSION.md` |
 | Scoped skill | `<path>:<skill>`, such as `apps/web:deploy` | `scoped/apps/web/deploy/EXTENSION.md` |
-| Built-in skill | `<skill>`, such as `code-review` | `builtin/<skill>/EXTENSION.md` |
+| Built-in skill | `<skill>` | `builtin/<skill>/EXTENSION.md` |
 
 - A bare name is a local skill when the config folder, or the `.claude` folder of the working folder or any folder above it, holds `skills/<skill>/SKILL.md` or `commands/<skill>.md`. Otherwise it is a built-in skill.
 - A plugin skill with both files gets `PLUGIN.md` first, then `EXTENSION.md`. Either can exist alone.
 - A skill never reads another kind's folder, so a local skill named like a built-in or plugin skill keeps its own extension.
 
 [`skills/extend-skill/writing-standard.md`](skills/extend-skill/writing-standard.md) holds the full layout and the rules for writing an extension.
+
+## Forked skills
+
+No extension reaches a forked skill, one with `context: fork` that runs in a subagent of its own, such as the built-in `code-review`. The standard's [Forked skills](skills/extend-skill/writing-standard.md#forked-skills) section says why.
 
 ## Version check
 

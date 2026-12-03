@@ -17,7 +17,7 @@ extensions/
 │       └── <any file EXTENSION.md points to>
 ├── skills/<skill>/EXTENSION.md      a local skill
 ├── scoped/<path>/<skill>/EXTENSION.md   a scoped skill, such as apps/web:deploy
-└── builtin/<skill>/EXTENSION.md     a built-in skill, such as code-review
+└── builtin/<skill>/EXTENSION.md     a built-in skill
 ```
 
 The folder depends on where the extended skill comes from:
@@ -28,6 +28,10 @@ The folder depends on where the extended skill comes from:
 - **Built-in skill.** A bare name that no local skill holds uses `builtin/<skill>/`.
 
 A skill never reads another kind's folder, so a local skill named like a built-in or a plugin skill keeps its own extension.
+
+## Forked skills
+
+A forked skill, one with `context: fork` in its frontmatter, runs in a subagent of its own that starts from the skill's text and its arguments alone. The hook's text goes to the conversation that started the skill, not to that subagent, so no extension reaches a forked skill. Some built-in skills run this way, such as `code-review`.
 
 ## Format
 

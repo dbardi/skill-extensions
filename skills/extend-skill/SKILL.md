@@ -1,6 +1,6 @@
 ---
 name: extend-skill
-description: Write or change an extension, the instructions the extension hook adds to a skill whenever it loads. Use when asked to extend, add to or change a plugin skill, a built-in skill or a local skill without editing its own files, or to fix an existing extension.
+description: Write or change an extension, the instructions the extension hook adds to a skill whenever it loads. Use when asked to extend, add to or change a plugin skill, a built-in skill or a local skill without editing its own files, unless the skill runs forked, or to fix an existing extension.
 ---
 
 # Extend a skill
@@ -17,9 +17,11 @@ Find its own files:
 
 - **Plugin skill:** under the `installPath` that `plugins/installed_plugins.json` in the config folder records for `<plugin>@<marketplace>`. Note its `version`.
 - **Local skill:** `skills/<skill>/SKILL.md` or `commands/<skill>.md` in the config folder, or in the `.claude` folder of the working folder or any folder above it.
-- **Built-in skill:** no file. Load it with the Skill tool and read what it prints.
+- **Built-in skill:** no file. `code-review` runs forked, so skip to the forked check below without loading it. For any other, tell the user that loading a forked built-in runs it in full, then load it with the Skill tool and read what it prints.
 
 Read its `SKILL.md`, every file it ships and links, and any extension it already has in the folder the standard's Layout section gives for its kind. The step is done when you can list the skill's headings.
+
+A forked skill takes no extension, as the standard's Forked skills section says: a plugin or local skill whose frontmatter has `context: fork`, `code-review`, or a built-in whose load ran a subagent instead of printing instructions. Tell the user the skill runs forked and no extension reaches it, and end here.
 
 ### 2. Agree the brief
 
